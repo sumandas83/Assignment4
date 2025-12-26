@@ -23,22 +23,32 @@ function toggleItem(button) {
 function updateCart() {
     const cartBody = document.getElementById("cartBody");
     const totalAmount = document.getElementById("totalAmount");
+    const emptyCart = document.getElementById("emptyCart");
 
     cartBody.innerHTML = "";
     let i = 1;
 
-    for (let key in cart) {
-        cartBody.innerHTML += `
-            <tr>
-                <td>${i++}</td>
-                <td>${cart[key].name}</td>
-                <td>₹${cart[key].price}</td>
-            </tr>
-        `;
+    const cartKeys = Object.keys(cart);
+
+    if (cartKeys.length === 0) {
+        emptyCart.style.display = "block";
+    } else {
+        emptyCart.style.display = "none";
+
+        for (let key of cartKeys) {
+            cartBody.innerHTML += `
+                <tr>
+                    <td>${i++}</td>
+                    <td>${cart[key].name}</td>
+                    <td>₹${cart[key].price}</td>
+                </tr>
+            `;
+        }
     }
 
     totalAmount.textContent = total;
 }
+
 
 function sendBooking() {
     if (Object.keys(cart).length === 0) {
@@ -60,6 +70,9 @@ function sendBooking() {
     for (let key in cart) {
         services += `${cart[key].name} - ₹${cart[key].price}\n`;
     }
+
+
+// ========================= email send==========================
 
     emailjs.send(
         "service_p9t5p2n",

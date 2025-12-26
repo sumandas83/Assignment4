@@ -179,23 +179,32 @@
     <div class="cart">
 
         <div class="cart-items">
-            <h3>Added Items</h3>
+    <h3>Added Items</h3>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Sl. No.</th>
-                        <th>Service Name</th>
-                        <th>Price</th>
-                    </tr>
-                </thead>
-                <tbody id="cartBody"></tbody>
-            </table>
+    <table>
+        <thead>
+            <tr>
+                <th>Sl. No.</th>
+                <th>Service Name</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody id="cartBody"></tbody>
+    </table>
 
-            <div class="total">
-                Total: ₹<span id="totalAmount">0</span>
-            </div>
-        </div>
+    <!-- EMPTY STATE -->
+    <div class="empty-cart" id="emptyCart">
+        <div class="empty-icon">ℹ️</div>
+        <p class="empty-title">No Items Added</p>
+        <p class="empty-subtitle">
+            Add items to the cart from the services bar
+        </p>
+    </div>
+
+    <div class="total">
+        Total: ₹<span id="totalAmount">0</span>
+    </div>
+</div>
 
         <div class="booking-form">
             <h3>Book Now</h3>
